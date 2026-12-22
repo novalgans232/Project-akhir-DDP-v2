@@ -105,6 +105,3 @@ python -m unittest discover -s tests -v
    git push -u origin main
    ```
 3. Buka [share.streamlit.io](https://share.streamlit.io), pilih repositori `anak-kos-hemat`, set **Main file path** ke `streamlit_app.py`, lalu klik **Deploy**.
-
-
-hahahahahahaha
