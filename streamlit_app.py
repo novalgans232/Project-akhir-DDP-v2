@@ -246,7 +246,6 @@ def tampilkan_halaman_login() -> None:
                     else:
                         st.error(pesan, icon=":material/error:")
 
-        st.link_button("Lihat repo GitHub", "https://github.com/novalgans232/Project-akhir-DDP-v2", icon=":material/code:", width="stretch")
 
 
 def _transaksi_ke_dataframe(daftar: list[Transaksi]) -> pd.DataFrame:
@@ -301,7 +300,6 @@ def _tampilkan_sidebar() -> None:
                 _keluar_dari_sesi()
                 st.rerun()
 
-        st.link_button("Lihat repo GitHub", "https://github.com/novalgans232/Project-akhir-DDP-v2", icon=":material/code:", width="stretch")
 
         st.subheader("Menu", anchor=False)
         aktif = st.session_state.get("halaman", "catat")
