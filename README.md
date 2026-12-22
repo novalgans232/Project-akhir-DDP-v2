@@ -45,7 +45,8 @@ Kode dipisahkan menjadi dua bagian utama: antarmuka tampilan (`streamlit_app.py`
 │   └── config.toml          # Konfigurasi tema terang & gelap
 ├── tests/
 │   └── test_aplikasi.py     # Pengujian unit & AppTest (normal, invalid, edge case)
-├── perhitungan.py           # Class, validasi, autentikasi, SQLite, rekap datetime, rekursif & patungan
+├── perhitungan.py           # Class, validasi, rekap, rekursif & patungan
+├── database.py              # SQLite, akun, hash kata sandi, penyimpanan data
 ├── streamlit_app.py         # Antarmuka web Streamlit
 ├── requirements.txt         # Dependensi Python untuk lokal & Streamlit Cloud
 ├── .gitignore
