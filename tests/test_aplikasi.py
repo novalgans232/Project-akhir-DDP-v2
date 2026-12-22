@@ -391,11 +391,13 @@ class TestAplikasiStreamlit(unittest.TestCase):
             self.assertFalse(at.exception)
             self.assertEqual(len(at.warning), 0)
 
+            at.button(key="menu_rekap").click().run()
             at.segmented_control(key="rekap_periode").set_value("Mingguan").run()
             self.assertFalse(at.exception)
             at.segmented_control(key="rekap_periode").set_value("Harian").run()
             self.assertFalse(at.exception)
 
+            at.button(key="menu_patungan").click().run()
             at.number_input(key="patungan_jumlah_penghuni").set_value(5).run()
             self.assertFalse(at.exception)
             self.assertEqual(at.session_state["pengaturan"]["jumlah_penghuni"], 5)

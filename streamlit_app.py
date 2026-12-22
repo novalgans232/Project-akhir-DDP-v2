@@ -7,6 +7,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from gaya import pasang_gaya
 from perhitungan import (
     DEFAULT_DB_PATH,
     FREKUENSI_BERULANG,
@@ -36,6 +37,7 @@ from perhitungan import (
 _KEY_STATE_AKUN = (
     "daftar_pengeluaran",
     "pengaturan",
+    "halaman",
     "notif_form",
     "notif_tabel",
     "_reset_form",
@@ -65,6 +67,19 @@ _KEY_STATE_AKUN = (
     "patungan_jumlah_penghuni",
     "patungan_pilih_item",
 )
+
+
+_MENU = {
+    "catat": (":material/receipt_long:", "Catat & daftar"),
+    "rekap": (":material/bar_chart:", "Rekap pengeluaran"),
+    "patungan": (":material/group:", "Hitung patungan"),
+    "pengingat": (":material/notifications_active:", "Pengingat"),
+}
+
+
+def _pilih_halaman(kode: str) -> None:
+    """Mengganti halaman aktif dari menu sidebar."""
+    st.session_state["halaman"] = kode
 
 
 def _path_database() -> Path:
@@ -137,7 +152,7 @@ def tampilkan_halaman_login() -> None:
             "pengingatmu tersimpan terpisah untuk setiap penghuni."
         )
 
-        with st.container(border=True):
+        with st.container(border=True, key="kartu_1"):
             tab_masuk, tab_daftar = st.tabs(
                 [
                     ":material/login: Masuk",
@@ -229,8 +244,6 @@ def tampilkan_halaman_login() -> None:
                     else:
                         st.error(pesan, icon=":material/error:")
 
-        st.caption("Kelompok 11 - eleven | Teknik Informatika STT Terpadu Nurul Fikri")
-
 
 def _transaksi_ke_dataframe(daftar: list[Transaksi]) -> pd.DataFrame:
     """Mengonversi list objek Transaksi menjadi DataFrame siap tampil."""
@@ -276,17 +289,26 @@ def _tampilkan_sidebar() -> None:
     daftar: list[Transaksi] = st.session_state["daftar_pengeluaran"]
 
     with st.sidebar:
-        with st.container(border=True):
+        with st.container(border=True, key="kartu_akun"):
+            st.caption("Selamat datang,")
             st.markdown(f":material/account_circle: **{pengguna['nama_lengkap']}**")
             st.caption(f"Akun aktif: `@{pengguna['username']}`")
-            if st.button(
-                "Keluar",
-                icon=":material/logout:",
-                width="stretch",
-                key="btn_logout",
-            ):
+            if st.button("Keluar", icon=":material/logout:", width="stretch", key="btn_logout"):
                 _keluar_dari_sesi()
                 st.rerun()
+
+        st.subheader("Menu", anchor=False)
+        aktif = st.session_state.get("halaman", "catat")
+        for kode, (ikon, label) in _MENU.items():
+            st.button(
+                label,
+                icon=ikon,
+                width="stretch",
+                key=f"menu_{kode}",
+                type="primary" if kode == aktif else "secondary",
+                on_click=_pilih_halaman,
+                args=(kode,),
+            )
 
         st.header("Pengaturan", icon=":material/tune:")
 
@@ -354,17 +376,6 @@ def _tampilkan_sidebar() -> None:
         ):
             _dialog_konfirmasi_reset()
 
-        with st.expander("Identitas Kelompok 11", icon=":material/school:"):
-            st.caption("Kelompok 11 - eleven | Kelas TI02")
-            st.markdown(
-                "- Fahri Aprizal (0110226113)\n"
-                "- Muhammad Noval Reza Ramadhan (0110226163)\n"
-                "- Muh Alfina Reza (0110226170)\n"
-                "- Rasya Nur Ramadhan (0110226097)\n\n"
-                "Mata Kuliah: Dasar-Dasar Pemrograman\n"
-                "Dosen: Pudy Prima, S.T., M.Kom."
-            )
-
 
 def tampilkan_pengingat() -> dict[str, Any]:
     """Menampilkan notifikasi pengingat bulanan dan status batas pengeluaran."""
@@ -380,7 +391,7 @@ def tampilkan_pengingat() -> dict[str, Any]:
     )
 
     if status["tampilkan_pengingat"]:
-        with st.container(border=True):
+        with st.container(border=True, key="kartu_2"):
             st.warning(
                 f"Sudah masuk tanggal pengingat (tanggal {status['tanggal_pengingat']}) dan "
                 f"rekap bulan **{status['label_bulan_ini']}** belum ditandai dicek.\n\n"
@@ -428,7 +439,7 @@ def tampilkan_form_input() -> None:
         st.session_state["input_nominal"] = 0
         st.session_state["input_berulang"] = False
 
-    with st.container(border=True):
+    with st.container(border=True, key="kartu_3"):
         st.subheader("Catat pengeluaran", icon=":material/add_circle:")
 
         notif = st.session_state.pop("notif_form", None)
@@ -502,7 +513,7 @@ def tampilkan_tabel_pengeluaran() -> None:
     """Menampilkan daftar pengeluaran dalam tabel dan kontrol hapus data."""
     daftar: list[Transaksi] = st.session_state["daftar_pengeluaran"]
 
-    with st.container(border=True):
+    with st.container(border=True, key="kartu_4"):
         st.subheader("Daftar pengeluaran", icon=":material/receipt_long:")
 
         notif = st.session_state.pop("notif_tabel", None)
@@ -685,7 +696,7 @@ def tampilkan_rekap() -> None:
 
         col_kiri, col_kanan = st.columns(2)
         with col_kiri:
-            with st.container(border=True, height="stretch"):
+            with st.container(border=True, key="kartu_5", height="stretch"):
                 st.markdown("**Distribusi per kategori**")
                 st.bar_chart(
                     df_kategori,
@@ -696,7 +707,7 @@ def tampilkan_rekap() -> None:
                     alt="Grafik batang total pengeluaran kos per kategori",
                 )
         with col_kanan:
-            with st.container(border=True, height="stretch"):
+            with st.container(border=True, key="kartu_6", height="stretch"):
                 st.markdown("**Rincian transaksi periode ini**")
                 st.dataframe(
                     df_rincian[["Nama", "Tanggal", "Nominal", "Kategori"]],
@@ -712,7 +723,7 @@ def tampilkan_rekap() -> None:
 
     daftar_berulang = [item for item in daftar if isinstance(item, PengeluaranBerulang)]
     if daftar_berulang:
-        with st.container(border=True):
+        with st.container(border=True, key="kartu_7"):
             st.subheader("Jadwal pengeluaran berulang", icon=":material/repeat:")
             baris_berulang = [
                 {
@@ -753,7 +764,7 @@ def tampilkan_patungan() -> None:
         )
         return
 
-    with st.container(border=True):
+    with st.container(border=True, key="kartu_8"):
         col_cakupan, col_penghuni = st.columns([2, 1], vertical_alignment="bottom")
         with col_cakupan:
             cakupan = (
@@ -863,7 +874,7 @@ def _tampilkan_ringkasan_pengingat_tab(status_pengingat: dict[str, Any]) -> None
 
     col1, col2 = st.columns(2)
     with col1:
-        with st.container(border=True, height="stretch"):
+        with st.container(border=True, key="kartu_9", height="stretch"):
             st.markdown("**Pengingat pengecekan bulanan**")
             st.table(
                 {
@@ -892,7 +903,7 @@ def _tampilkan_ringkasan_pengingat_tab(status_pengingat: dict[str, Any]) -> None
                     st.rerun()
 
     with col2:
-        with st.container(border=True, height="stretch"):
+        with st.container(border=True, key="kartu_10", height="stretch"):
             st.markdown("**Pemantauan batas pengeluaran bulan ini**")
             batas = status_pengingat["batas_pengeluaran"]
             total_ini = status_pengingat["total_bulan_ini"]
@@ -923,6 +934,7 @@ def main() -> None:
         page_icon=":material/savings:",
         layout="wide",
     )
+    pasang_gaya()
     _inisialisasi_session_state()
 
     pengguna = st.session_state.get("pengguna_aktif")
@@ -1006,30 +1018,19 @@ def main() -> None:
         height="stretch",
     )
 
-    tab_catat, tab_rekap, tab_patungan, tab_pengingat = st.tabs(
-        [
-            ":material/receipt_long: Catat & daftar",
-            ":material/bar_chart: Rekap pengeluaran",
-            ":material/group: Hitung patungan",
-            ":material/notifications_active: Pengingat",
-        ]
-    )
-
-    with tab_catat:
+    halaman = st.session_state.get("halaman", "catat")
+    if halaman == "rekap":
+        tampilkan_rekap()
+    elif halaman == "patungan":
+        tampilkan_patungan()
+    elif halaman == "pengingat":
+        _tampilkan_ringkasan_pengingat_tab(status_pengingat)
+    else:
         col_form, col_tabel = st.columns([1, 1.65], gap="medium")
         with col_form:
             tampilkan_form_input()
         with col_tabel:
             tampilkan_tabel_pengeluaran()
-
-    with tab_rekap:
-        tampilkan_rekap()
-
-    with tab_patungan:
-        tampilkan_patungan()
-
-    with tab_pengingat:
-        _tampilkan_ringkasan_pengingat_tab(status_pengingat)
 
 
 main()
