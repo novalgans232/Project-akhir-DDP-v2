@@ -1,6 +1,6 @@
 # Tema terang berwarna untuk tampilan liquid glass
 [client]
-toolbarMode = "viewer"
+toolbarMode = "minimal"
 
 [theme]
 base = "light"

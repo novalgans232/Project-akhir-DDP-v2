@@ -12,6 +12,7 @@ _CSS = """
  radial-gradient(at 50% 45%,#d3c4ff 0,transparent 55%),#eef0ff;
  background-attachment:fixed}
 [data-testid="stHeader"]{background:transparent}
+[data-testid="stMainMenu"],[data-testid="stToolbarActions"],[data-testid="stAppDeployButton"]{display:none!important}
 [class*="st-key-kartu_"],[data-testid="stMetric"],[data-testid="stSidebar"],
 [data-testid="stAlertContainer"],[data-testid="stExpander"] details,div[role="dialog"]{
  background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.3))!important;
