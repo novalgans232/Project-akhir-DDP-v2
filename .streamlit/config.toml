@@ -1,17 +1,25 @@
 # Tema terang berwarna untuk tampilan liquid glass
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"
 
 [theme]
-base = "light"
 primaryColor = "#6D4AFF"
-backgroundColor = "#EEF0FF"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1D1B4B"
-borderColor = "#D9D4F5"
 baseRadius = "14px"
 buttonRadius = "full"
 showWidgetBorder = true
 font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 baseFontSize = 14
 chartCategoricalColors = ["#6D4AFF", "#E0479E", "#0EA5E9", "#F97316", "#10B981", "#EAB308", "#64748B"]
+
+[theme.light]
+backgroundColor = "#EEF0FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1D1B4B"
+borderColor = "#D9D4F5"
+
+[theme.dark]
+primaryColor = "#8B6CFF"
+backgroundColor = "#0F0D24"
+secondaryBackgroundColor = "#1F1B42"
+textColor = "#F3F1FF"
+borderColor = "#3D3670"
