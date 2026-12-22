@@ -12,9 +12,9 @@ baseFontSize = 14
 chartCategoricalColors = ["#6D4AFF", "#E0479E", "#0EA5E9", "#F97316", "#10B981", "#EAB308", "#64748B"]
 
 [theme.light]
-backgroundColor = "#EEF0FF"
+backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1D1B4B"
+textColor = "#111114"
 borderColor = "#D9D4F5"
 
 [theme.dark]

@@ -4,7 +4,7 @@ import streamlit as st
 
 _CSS = """
 <style>
-.stApp{color:#1d1b4b;background:
+.stApp{color:#111114;background:
  radial-gradient(at 8% 12%,#8fdcff 0,transparent 42%),
  radial-gradient(at 92% 8%,#ffabd6 0,transparent 40%),
  radial-gradient(at 80% 88%,#ffd29a 0,transparent 45%),
@@ -12,6 +12,7 @@ _CSS = """
  radial-gradient(at 50% 45%,#d3c4ff 0,transparent 55%),#eef0ff;
  background-attachment:fixed}
 [data-testid="stHeader"]{background:transparent}
+[data-testid="stMetricValue"]{font-size:1.6rem}
 [data-testid="stMainMenuItem-print"],[data-testid="stMainMenuItem-recordScreencast"],[data-testid="stMainMenuDivider"]{display:none!important}
 [data-testid="stToolbarActions"],[data-testid="stAppDeployButton"]{display:none!important}
 [class*="st-key-kartu_"],[data-testid="stMetric"],[data-testid="stSidebar"],
@@ -36,28 +37,54 @@ button:not(:disabled):active{transform:scale(.97)}
 
 _CSS_GELAP = """
 <style>
-.stApp{color:#f3f1ff;background:
+html[data-tema="gelap"] .stApp{color:#f3f1ff;background:
  radial-gradient(at 8% 12%,#14527a 0,transparent 42%),
  radial-gradient(at 92% 8%,#7a1f5c 0,transparent 40%),
  radial-gradient(at 80% 88%,#6b3a18 0,transparent 45%),
  radial-gradient(at 12% 90%,#125a45 0,transparent 42%),
  radial-gradient(at 50% 45%,#35267a 0,transparent 55%),#0f0d24;
  background-attachment:fixed}
-[class*="st-key-kartu_"],[data-testid="stMetric"],[data-testid="stSidebar"],
-[data-testid="stAlertContainer"],[data-testid="stExpander"] details,div[role="dialog"]{
+html[data-tema="gelap"] [class*="st-key-kartu_"],
+html[data-tema="gelap"] [data-testid="stMetric"],
+html[data-tema="gelap"] [data-testid="stSidebar"],
+html[data-tema="gelap"] [data-testid="stAlertContainer"],
+html[data-tema="gelap"] [data-testid="stExpander"] details,
+html[data-tema="gelap"] div[role="dialog"]{
  background:linear-gradient(135deg,rgba(40,34,80,.66),rgba(24,20,52,.42))!important;
  border-color:rgba(255,255,255,.18)!important;
  box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.35)}
-.stButton button,.stDownloadButton button,.stLinkButton a,[data-testid="stFormSubmitButton"] button{
+html[data-tema="gelap"] .stButton button,
+html[data-tema="gelap"] .stDownloadButton button,
+html[data-tema="gelap"] .stLinkButton a,
+html[data-tema="gelap"] [data-testid="stFormSubmitButton"] button{
  background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);
  box-shadow:inset 0 1px 1px rgba(255,255,255,.2)}
-[data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="select"]>div{
+html[data-tema="gelap"] [data-baseweb="input"],
+html[data-tema="gelap"] [data-baseweb="base-input"],
+html[data-tema="gelap"] [data-baseweb="select"]>div{
  background:rgba(10,8,30,.55)!important}
 </style>
 """
 
 
+
+# Membaca tema aktif Streamlit di browser, sehingga latar langsung ikut berganti
+_SKRIP = """
+<script>
+if (!window.pantauTema) {
+  const cek = () => {
+    const rgb = getComputedStyle(document.body).backgroundColor.match(/\\d+/g);
+    if (!rgb) return;
+    const gelap = (+rgb[0] + +rgb[1] + +rgb[2]) / 3 < 128;
+    document.documentElement.dataset.tema = gelap ? "gelap" : "terang";
+  };
+  window.pantauTema = setInterval(cek, 200);
+  cek();
+}
+</script>
+"""
+
+
 def pasang_gaya() -> None:
     """Menyisipkan CSS tema liquid glass."""
-    gelap = st.context.theme.type == "dark"
-    st.html(_CSS + (_CSS_GELAP if gelap else ""))
+    st.html(_CSS + _CSS_GELAP + _SKRIP, unsafe_allow_javascript=True)
